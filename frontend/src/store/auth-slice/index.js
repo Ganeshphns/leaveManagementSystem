@@ -3,6 +3,12 @@
 
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
+
+import BASE_URL from "../../config/baseURL.js";
+
+const API_URL = `${BASE_URL}/auth`;
+
+
 const initialState = {
   isAuthenticated: !!localStorage.getItem("token"),
   isLoading: false,
@@ -11,12 +17,13 @@ const initialState = {
 };
 
 
-
+// "http://localhost:5001/api/auth/register",
 export const registerUser = createAsyncThunk(
   "/auth/register",
   async (formData) => {
     const response = await axios.post(
-      "http://localhost:5001/api/auth/register",
+      
+      `${API_URL}/register`,
       formData,
       {
         withCredentials: true,
@@ -25,13 +32,14 @@ export const registerUser = createAsyncThunk(
     return response.data;
   }
 );
-
+//"http://localhost:5001/api/auth/login",
 export const loginUser=createAsyncThunk(
     "/auth/login",
     async (formData,{rejectWithValue})=>{
         try{
             const response=await axios.post(
-                "http://localhost:5001/api/auth/login",
+                
+                `${API_URL}/login`,
                 formData,
                 {
                     withCredentials:true,
@@ -49,12 +57,13 @@ export const loginUser=createAsyncThunk(
 
     }
 );
-
+// "http://localhost:5001/api/auth/logout",
 export const logoutUser=createAsyncThunk(
     "/auth/logout",
     async()=>{
         const response=await axios.post(
-            "http://localhost:5001/api/auth/logout",
+           
+            `${API_URL}/logout`,
             {},
             {
                 withCredentials:true,
@@ -64,28 +73,14 @@ export const logoutUser=createAsyncThunk(
     }
 );
 
-// export const checkAuth =createAsyncThunk(
-//     "/auth/checkAuth",
-//     async(token)=>{
-//         const response =await axios.get(
-//             "http://localhost:5001/api/auth/check-auth",
-//             {
-//                 headers:{
-//                     Authorization:`Bearer ${token}`,
-//                     "Cache-control": "no-store,no-cache,must-revalidate,proxy-revalidate",
-//                 },
-//             }
 
-//         );
-//         return response.data;
-//     }
-// )
-
+//"http://localhost:5001/api/auth/check-auth",
 export const checkAuth = createAsyncThunk(
   "/auth/checkAuth",
   async () => {
     const response = await axios.get(
-      "http://localhost:5001/api/auth/check-auth",
+      
+      `${API_URL}/check-auth`,
       { withCredentials: true }   // ✅ send cookies
     );
     return response.data;
@@ -123,7 +118,7 @@ const authSlice = createSlice({
         state.isLoading = true;
         state.user = null;
         state.token = null;
-        state.isAuthenticated = true;
+        state.isAuthenticated = false;
       })
       .addCase(loginUser.pending, (state) => {
         state.isLoading = true;

@@ -2,7 +2,11 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
 // Base URL (adjust according to your backend)
-const API_URL = "http://localhost:5001/api/admin";
+// const API_URL = "http://localhost:5001/api/admin";
+import BASE_URL from "../../config/baseURL.js";
+
+const API_URL = `${BASE_URL}/admin`;
+
 
 // ----------------------
 // Thunks

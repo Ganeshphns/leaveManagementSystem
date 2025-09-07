@@ -1,15 +1,20 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 
+import BASE_URL from "../../config/baseURL.js";
+const API_URL = `${BASE_URL}/leave`;
+
+
 // -----------------------------
 // Thunk: Apply Leave
 // -----------------------------
+//"http://localhost:5001/api/leave/apply",
 export const applyLeave = createAsyncThunk(
   "leave/applyLeave",
   async (formData, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        "http://localhost:5001/api/leave/apply",
+        `${API_URL}/apply`,
         formData,
         {
           headers: {
@@ -30,11 +35,12 @@ export const applyLeave = createAsyncThunk(
 // -----------------------------
 // Thunk: Get My Leaves
 // -----------------------------
+//"http://localhost:5001/api/leave/my"
 export const getMyLeaves = createAsyncThunk(
   "leave/getMyLeaves",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get("http://localhost:5001/api/leave/my", {
+      const response = await axios.get(`${API_URL}/my`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },

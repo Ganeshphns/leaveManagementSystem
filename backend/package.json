@@ -3,10 +3,9 @@
   "version": "1.0.0",
   "main": "server.js",
   "scripts": {
-    
     "test": "echo \"Error: no test specified\" && exit 1",
-     "start":"server.js",
-    "dev" : "nodemon server.js"
+    "dev": "nodemon server.js",
+    "start": " node server.js"
   },
   "keywords": [],
   "type": "module",
@@ -17,9 +16,10 @@
     "bcryptjs": "^3.0.2",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
-    "dotenv": "^17.2.1",
-    "express": "^5.1.0",
+    "dotenv": "^16.0.3",
+    "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
+    "lms": "file:..",
     "mongoose": "^8.18.0",
     "nodemon": "^3.1.10"
   }

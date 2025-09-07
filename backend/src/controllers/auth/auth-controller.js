@@ -164,9 +164,7 @@
 // //   }
 // // };
 
-
 // module.exports = { registerUser,loginUser, logoutUser, authMiddleware };
-
 
 // import bcrypt from "bcryptjs";
 // import jwt from "jsonwebtoken";
@@ -390,17 +388,23 @@ const loginUser = async (req, res) => {
       { expiresIn: "1d" }
     );
 
-    res.cookie("token", token, { httpOnly: true, secure: false }).json({
-      success: true,
-      message: "Logged in successfully",
-      token,
-      user: {
-        email: checkUser.email,
-        role: checkUser.role,
-        id: checkUser._id,
-        userName: checkUser.name,
-      },
-    });
+    res
+      .cookie("token", token, {
+        httpOnly: true,
+        secure: false,
+        secure: process.env.NODE_ENV === "production",
+      })
+      .json({
+        success: true,
+        message: "Logged in successfully",
+        token,
+        user: {
+          email: checkUser.email,
+          role: checkUser.role,
+          id: checkUser._id,
+          userName: checkUser.name,
+        },
+      });
   } catch (e) {
     console.error("Error logging in:", e);
     res.status(500).json({
