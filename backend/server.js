@@ -1,0 +1,56 @@
+import dotenv from "dotenv";
+import cookieParser from "cookie-parser";
+import express from "express";
+import mongoose from "mongoose";
+import cors from "cors";
+
+import authRouter from "./src/routes/auth/auth-routes.js";
+import leaveRouter from "./src/routes/leave/leave-routes.js";
+import adminRouter from "./src/routes/admin/admin-routes.js";
+
+// ✅ Load environment variables
+dotenv.config();
+
+// ✅ Connect to MongoDB
+mongoose
+  .connect(process.env.MONGODB_URI)
+  .then(() => console.log("MongoDB connected"))
+  .catch((error) => console.error("MongoDB connection error:", error));
+
+const app = express();
+const PORT = process.env.PORT || 5001;
+
+// ✅ Middlewares
+app.use(cookieParser());
+app.use(express.json());
+
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PUT",  "PATCH","DELETE"],
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+      "Cache-Control",
+      "Expires",
+      "Pragma",
+    ],
+    credentials: true,
+  })
+);
+
+
+
+app.use("/api/auth", authRouter);
+app.use("/api/leave", leaveRouter);
+// ✅ Routes
+app.use((req, res, next) => {
+  console.log("Incoming request:", req.method, req.url);
+  next();
+});
+app.use("/api/admin", adminRouter);
+
+// ✅ Start server
+app.listen(PORT, () => {
+  console.log(`✅ Server is running at port ${PORT}`);
+});
