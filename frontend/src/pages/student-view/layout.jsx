@@ -1,20 +1,4 @@
 
-// import { Outlet } from "react-router-dom";
-// import StudentHeader from './header';
-
-// const StudentLayout = () => {
-//   return (
-//      <div className="flex-col bg-white overflow-hidden">
-//         {/* common header */}
-//         <StudentHeader/>
-//           <main className="flex flex-col w-full">
-//             <Outlet/>
-//           </main>
-//     </div>
-//   )
-// }
-
-// export default StudentLayout
 
 import { Outlet } from "react-router-dom";
 import { useState } from "react";
